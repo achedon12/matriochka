@@ -28,7 +28,7 @@ jobs:
         with:
           distribution: temurin
           java-version: "25"
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6
       # one jar per Minecraft version (versions/<mc>/): 26.3 into build/libs, the others into build/mc-<mc>/libs
       - run: for mc in $(ls versions); do ./gradlew build -Pmc=$mc || exit 1; done
       - uses: actions/upload-artifact@v4
@@ -54,7 +54,7 @@ jobs:
         with:
           distribution: temurin
           java-version: "25"
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@v6
       # 26.3 asks for its own GLX visual and falls back to Vulkan: the software Vulkan (lavapipe) is there for it
       - run: sudo apt-get update && sudo apt-get install -y xvfb mesa-utils libgl1-mesa-dri mesa-vulkan-drivers libvulkan1 vulkan-tools
       - name: Graphics available
