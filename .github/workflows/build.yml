@@ -31,7 +31,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
       # one jar per Minecraft version (versions/<mc>/): 26.3 into build/libs, the others into build/mc-<mc>/libs
       - run: for mc in $(ls versions); do ./gradlew build -Pmc=$mc || exit 1; done
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: matriochka-jar
           path: |
@@ -70,7 +70,7 @@ jobs:
         if: github.event_name == 'push'
         timeout-minutes: 60
         run: xvfb-run -a -s "-screen 0 1920x1080x24 +extension GLX +render -noreset" ./gradlew runClientGameTest -Pmc=${{ matrix.mc }} -Pplaythrough
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: logs-${{ matrix.mc }}
